@@ -10,7 +10,7 @@ namespace Gestion_Immobilière.Controller
     {
         public double calculerRentabiliteNetMensuelGlobale()
         {
-            Context ctx = new Context();
+            Context ctx = Context.getInstance();
             List<Bien> biens = ctx.Biens.ToList();
 
             double revenuGlobal = 0;

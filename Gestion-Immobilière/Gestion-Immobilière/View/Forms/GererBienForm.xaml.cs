@@ -1,4 +1,5 @@
 ﻿using System.Windows.Controls;
+using Gestion_Immobilière.View.SubViews.AffichageBien;
 
 namespace Gestion_Immobilière.View.Forms
 {
@@ -11,22 +12,22 @@ namespace Gestion_Immobilière.View.Forms
         {
             InitializeComponent();
 
-            frmBien.Navigate(new GererBoxForm());
+            frmBien.Navigate(new GererBoxView());
         }
 
         private void CboTypesBien_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (cboTypesBien.SelectedIndex == 0 && frmBien != null)
             {
-                frmBien.Navigate(new GererBoxForm());
+                frmBien.Navigate(new GererBoxView());
             }
             else if (cboTypesBien.SelectedIndex == 1 && frmBien != null)
             {
-                frmBien.Navigate(new GererAppartementForm());
+                frmBien.Navigate(new GererAppartementView());
             }
             else if (cboTypesBien.SelectedIndex == 2 && frmBien != null)
             {
-                frmBien.Navigate(new GererMaisonForm());
+                frmBien.Navigate(new GererMaisonView());
             }
         }
     }

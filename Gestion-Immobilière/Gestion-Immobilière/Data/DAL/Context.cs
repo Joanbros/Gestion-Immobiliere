@@ -1,4 +1,5 @@
 ﻿using Gestion_Immobilière.Data.Models;
+using Gestion_Immobilière.Migrations;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections;
@@ -20,6 +21,18 @@ namespace Gestion_Immobilière.Data.DAL
         public Context()
         {
 
+        }
+
+        private static Context instance;
+
+        public static Context getInstance()
+        {
+            if (instance == null)
+            {
+                instance = new Context();
+            }
+
+            return instance;
         }
 
         protected override void OnConfiguring(DbContextOptionsBuilder
