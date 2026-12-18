@@ -19,15 +19,15 @@ namespace Gestion_Immobilière.View.Forms
         {
             if (cboTypesBien.SelectedIndex == 0 && frmBien != null)
             {
-                frmBien.Navigate(new GererBoxView());
+                frmBien.Navigate(new GererBoxForm());
             }
             else if (cboTypesBien.SelectedIndex == 1 && frmBien != null)
             {
-                frmBien.Navigate(new GererAppartementView());
+                frmBien.Navigate(new GererAppartementForm());
             }
             else if (cboTypesBien.SelectedIndex == 2 && frmBien != null)
             {
-                frmBien.Navigate(new GererMaisonView());
+                frmBien.Navigate(new GererMaisonForm());
             }
         }
     }
