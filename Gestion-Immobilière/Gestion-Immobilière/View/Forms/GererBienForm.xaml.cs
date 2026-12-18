@@ -1,5 +1,6 @@
 ﻿using System.Windows.Controls;
 using Gestion_Immobilière.View.SubViews.AffichageBien;
+using Gestion_Immobilière.View.Utils;
 
 namespace Gestion_Immobilière.View.Forms
 {
@@ -8,18 +9,27 @@ namespace Gestion_Immobilière.View.Forms
     /// </summary>
     public partial class GererBienForm : Page
     {
-        public GererBienForm()
+        private IObserver? obs;
+        public GererBienForm(IObserver obs)
         {
             InitializeComponent();
 
             frmBien.Navigate(new GererBoxView());
+
+            this.obs = obs;
         }
 
         private void CboTypesBien_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            if (this.obs == null)
+                return;
+
+            IObservable gererForm;
+            gererForm = new GererBoxForm();
+
             if (cboTypesBien.SelectedIndex == 0 && frmBien != null)
             {
-                frmBien.Navigate(new GererBoxForm());
+               gererForm = new GererBoxForm();
             }
             else if (cboTypesBien.SelectedIndex == 1 && frmBien != null)
             {

@@ -23,8 +23,11 @@ namespace Gestion_Immobilière.View.SubViews
         public BienView()
         {
             InitializeComponent();
-            this.LeftFrame.Navigate(new ListBienView());
-            this.RightFrame.Navigate(new GererBienForm());
+            ListBienView listBienView = new ListBienView();
+            this.LeftFrame.Navigate(listBienView);
+
+            GererBienForm gererBienForm = new GererBienForm(listBienView);
+            this.RightFrame.Navigate(gererBienForm);
         }
 
         private void Frame_Navigated(object sender, NavigationEventArgs e)

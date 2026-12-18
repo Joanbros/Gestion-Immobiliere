@@ -8,7 +8,7 @@ using Gestion_Immobilière.View.SubViews;
 
 namespace Gestion_Immobilière.View.Forms
 {
-    public partial class GererBoxForm : Page
+    public partial class GererBoxForm : Page, IObservable
     {
         public List<IObserver> Observers { get; set; }
         public GererBoxForm()
